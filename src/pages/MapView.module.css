@@ -1,0 +1,128 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--deep);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.filters { display: flex; gap: 6px; }
+
+.pill {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--deep);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+.pill:hover  { border-color: var(--bright); color: var(--cream); }
+.pill.active { background: var(--bright); border-color: var(--bright); color: var(--bg); }
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 3px;
+}
+
+.reportBtn {
+  padding: 7px 18px;
+  background: var(--gold);
+  color: var(--slate);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: opacity var(--transition);
+}
+.reportBtn:hover { opacity: 0.88; }
+
+.map {
+  flex: 1;
+  z-index: 1;
+}
+
+.loading {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.footer {
+  display: flex;
+  gap: 24px;
+  padding: 8px 20px;
+  background: var(--panel);
+  border-top: 1px solid var(--deep);
+  font-size: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* Leaflet popup overrides */
+.popup :global(.leaflet-popup-content-wrapper) {
+  background: var(--panel);
+  border: 1px solid var(--deep);
+  border-radius: var(--radius);
+  color: var(--cream);
+  box-shadow: var(--shadow);
+}
+.popup :global(.leaflet-popup-tip) { background: var(--panel); }
+
+.popupContent {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 180px;
+  font-size: 13px;
+}
+.popupContent strong { font-size: 14px; color: var(--cream); }
+.popupContent p      { color: var(--offcr); margin: 0; }
+.loc   { font-size: 12px; color: var(--muted) !important; }
+.time  { font-size: 11px; color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  width: fit-content;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+  width: fit-content;
+}
